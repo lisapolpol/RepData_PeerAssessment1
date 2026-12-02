@@ -203,7 +203,7 @@ hr {
 <body>
 <h2>Loading and preprocessing the data</h2>
 
-<p>The dataset records one person&#39;s steps in five-minute intervals during October and November 2012. I read the original data and converted the date column to R&#39;s date format. I also converted the interval codes to minutes since midnight so that the time plots show equal spacing between five-minute intervals.</p>
+<p>The dataset records steps in five-minute intervals during Octoberr and November 2012. I read the original data and converted the date column to R&#39;s date format. I also converted the interval codes to minutes starting midnight so that the time plots show equal spacing between five-minute intervals.</p>
 
 <pre><code class="r">knitr::opts_chunk$set(echo = TRUE, fig.path = &quot;figure/&quot;,
                       fig.width = 8, fig.height = 4.5)
@@ -227,7 +227,7 @@ activity$minute &lt;- (activity$interval %/% 100) * 60 +
 
 <h2>What is the mean total number of steps taken per day?</h2>
 
-<p>I excluded missing step measurements before adding up the steps for each date. Dates with no observed measurements therefore do not contribute a daily total. Recorded zeros are kept.</p>
+<p>Before totalling the steps for each date, I eliminated any missing step measurements. As a result, dates without measurements are not included in the daily total. Zeros that are recorded are retained.</p>
 
 <pre><code class="r">observed &lt;- activity[!is.na(activity$steps), ]
 daily_observed &lt;- aggregate(steps ~ date, data = observed, FUN = sum)
@@ -252,7 +252,7 @@ hist(daily_observed$steps, breaks = daily_breaks,
 
 <h2>What is the average daily activity pattern?</h2>
 
-<p>I averaged the observed step counts for each five-minute interval across dates.</p>
+<p>I averaged the observed step counts for each five-minute interval through the dates.</p>
 
 <pre><code class="r">interval_means &lt;- aggregate(
   steps ~ interval + minute, data = observed, FUN = mean
@@ -275,7 +275,7 @@ axis(1, at = seq(0, 1440, by = 240),
 
 <h2>Imputing missing values</h2>
 
-<p>I replaced each missing step count with the mean for the same five-minute interval across days with observations. This preserves the typical time-of-day pattern and provides estimates for dates with no measurements. I kept all observed values and stored the filled data in a separate dataset.</p>
+<p>I substituted the mean for the same five-minute interval across days with observations for each missing step count. This gives approximate for dates without measurements while keeping the usual time-of-day pattern. I saved the compleeted data in a another dataset and kept all observed values.</p>
 
 <pre><code class="r">missing &lt;- is.na(activity$steps)
 missing_count &lt;- sum(missing)
@@ -329,11 +329,11 @@ hist(daily_filled$steps, breaks = filled_breaks,
 </tr>
 </tbody></table>
 
-<p>The mean stayed the same to two decimal places. The median moved toward the mean because the newly included dates were assigned totals based on typical activity at each time of day. This concentrates estimated daily totals near the center of the distribution.</p>
+<p>The mean stayed the same. The mediaan moved toward the mean because the new included dates were assigned totals based on typical activity at each time of day. This concentrates estimated daily totals near the center of thee distribution.</p>
 
 <h2>Are activity patterns different on weekdays and weekends?</h2>
 
-<p>I used the filled dataset and classified each date as a weekday or weekend. Both panels use the same vertical scale so that their activity levels can be compared directly.</p>
+<p>I categorised each day as a weekday or a weekend using the completed dataset. To enable a direct comparison of respective activity levels, both panels have the same vertical scale.</p>
 
 <pre><code class="r">day_number &lt;- as.POSIXlt(activity_filled$date)$wday
 activity_filled$day_type &lt;- factor(

@@ -4,7 +4,7 @@ title: "Daily Activity Patterns from a Personal Step Monitor"
 
 ## Loading and preprocessing the data
 
-The dataset records one person's steps in five-minute intervals during October and November 2012. I read the original data and converted the date column to R's date format. I also converted the interval codes to minutes since midnight so that the time plots show equal spacing between five-minute intervals.
+The dataset records steps in five-minute intervals during Octoberr and November 2012. I read the original data and converted the date column to R's date format. I also converted the interval codes to minutes starting midnight so that the time plots show equal spacing between five-minute intervals.
 
 
 ```r
@@ -30,7 +30,7 @@ activity$minute <- (activity$interval %/% 100) * 60 +
 
 ## What is the mean total number of steps taken per day?
 
-I excluded missing step measurements before adding up the steps for each date. Dates with no observed measurements therefore do not contribute a daily total. Recorded zeros are kept.
+Before totalling the steps for each date, I eliminated any missing step measurements. As a result, dates without measurements are not included in the daily total. Zeros that are recorded are retained.
 
 
 ```r
@@ -57,7 +57,7 @@ The mean was **1.076619 &times; 10<sup>4</sup> steps per day**, and the median w
 
 ## What is the average daily activity pattern?
 
-I averaged the observed step counts for each five-minute interval across dates.
+I averaged the observed step counts for each five-minute interval through the dates.
 
 
 ```r
@@ -82,7 +82,7 @@ The interval with the highest mean was **08:35** (interval code **835**), with *
 
 ## Imputing missing values
 
-I replaced each missing step count with the mean for the same five-minute interval across days with observations. This preserves the typical time-of-day pattern and provides estimates for dates with no measurements. I kept all observed values and stored the filled data in a separate dataset.
+I substituted the mean for the same five-minute interval across days with observations for each missing step count. This gives approximate for dates without measurements while keeping the usual time-of-day pattern. I saved the compleeted data in a another dataset and kept all observed values.
 
 
 ```r
@@ -123,11 +123,11 @@ hist(daily_filled$steps, breaks = filled_breaks,
 | Mean daily steps | 1.076619 &times; 10<sup>4</sup> | 1.076619 &times; 10<sup>4</sup> | 0 |
 | Median daily steps | 1.0765 &times; 10<sup>4</sup> | 1.076619 &times; 10<sup>4</sup> | 1.19 |
 
-The mean stayed the same to two decimal places. The median moved toward the mean because the newly included dates were assigned totals based on typical activity at each time of day. This concentrates estimated daily totals near the center of the distribution.
+The mean stayed the same. The mediaan moved toward the mean because the new included dates were assigned totals based on typical activity at each time of day. This concentrates estimated daily totals near the center of thee distribution.
 
 ## Are activity patterns different on weekdays and weekends?
 
-I used the filled dataset and classified each date as a weekday or weekend. Both panels use the same vertical scale so that their activity levels can be compared directly.
+I categorised each day as a weekday or a weekend using the completed dataset. To enable a direct comparison of respective activity levels, both panels have the same vertical scale.
 
 
 ```r
